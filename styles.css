@@ -1,0 +1,121 @@
+:root{
+  --bg: #ffffff;
+  --ink: #111827;
+  --muted: #6b7280;
+  --grid: #e5e7eb;
+  --shadow: 0 6px 20px rgba(0,0,0,.08);
+  --maxw: 1100px
+}
+
+*{
+  box-sizing: border-box;
+}
+
+html,body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px / 1.5 ui-sans-seriff, system-ui, -apple-system, Segoe UI, Roboto, Arial, Apple Color Emoji, Segoe UI Emoji;
+  scroll-behavior: smooth;
+}
+
+.container {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 24px 16px 56px;
+}
+
+#title {
+  margin: 0 0 18px;
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(18px, 2.3vw, 16px);
+}
+
+#description {
+  margin: 0 0 18px;
+  text-align: center;
+  color: var(--)var(--muted);
+  font-size: clamp(14px, 1.8vw, 16px);
+}
+
+.chart-wrap {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--grid);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 12px 8px 42px;
+  overflow-x: auto;
+}
+
+#heatmap {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tick text {
+  font-size: 12px;
+  fill: #374151;
+}
+
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #111;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translate(-50%, -125%);
+  transition: opacity .15s ease;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.tooltip.show {
+  opacity:1;
+}
+
+#legend .tick text {
+  font-size: 11px;
+}
+
+@media(max-width: 600px) {
+  #title {
+    font-size: clamp(16px, 5vw, 22px);
+  }
+
+  #description {
+    font-size: clamp(12px, 4vw, 14px);
+    padding: 0 8px;
+  }
+
+  .chart-wrap {
+    padding: 8px 4px 38px;
+  }
+
+  .tooltip {
+    font-size: 11px;
+    max-width: 90vw;
+    transform: translate(-50%, -110%);
+  }
+
+  #legend text {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .chart-wrap {
+    border-radius: 8px;
+  }
+
+  #heatmap {
+    min-width: 500px;
+  }
+}
